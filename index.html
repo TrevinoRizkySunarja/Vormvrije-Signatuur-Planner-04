@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123c2f" />
+  <title>Vormvrij - Projectstudio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="module" src="./js/script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient--one"></div>
+  <div class="ambient ambient--two"></div>
+
+  <main id="authScreen" class="auth-shell">
+    <section class="auth-story">
+      <div class="brand-lockup"><span class="brand-mark">V</span><span>Vormvrij</span></div>
+      <div class="auth-copy">
+        <span class="eyebrow eyebrow--light">Jouw persoonlijke projectstudio</span>
+        <h1>Van losse gedachten naar <em>helder werk.</em></h1>
+        <p>Onderzoek, plan en reflecteer in een rustige workspace die met je meedenkt.</p>
+      </div>
+      <div class="auth-quote"><span>✦</span><p>“Creativiteit krijgt ruimte wanneer je structuur niet meer in de weg zit.”</p></div>
+      <div class="leaf-line" aria-hidden="true"></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-box">
+        <div class="mobile-brand"><span class="brand-mark">V</span> Vormvrij</div>
+        <span class="eyebrow">Welkom terug</span>
+        <h2 id="authTitle">Log in bij je studio</h2>
+        <p id="authIntro">Alles staat lokaal en privé opgeslagen op dit apparaat.</p>
+        <form id="authForm" class="stack-form" novalidate>
+          <label class="field auth-register-field is-hidden">Naam<input id="authName" type="text" autocomplete="name" placeholder="Jouw naam" /></label>
+          <label class="field">E-mailadres<input id="authEmail" type="email" autocomplete="email" placeholder="naam@voorbeeld.nl" required /></label>
+          <label class="field">Wachtwoord<span class="password-wrap"><input id="authPassword" type="password" autocomplete="current-password" placeholder="Minimaal 6 tekens" required /><button type="button" class="icon-button password-toggle" aria-label="Toon wachtwoord">◉</button></span></label>
+          <p id="authError" class="form-message" role="alert"></p>
+          <button class="button button--primary button--wide" type="submit"><span id="authSubmitText">Inloggen</span><span>→</span></button>
+        </form>
+        <p class="auth-switch"><span id="authSwitchText">Nog geen account?</span> <button id="authSwitch" type="button">Registreer lokaal</button></p>
+        <div class="privacy-note"><span>⌁</span><p><strong>Alleen van jou.</strong><br>Je data verlaat deze browser nooit.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app" class="app-shell is-hidden">
+    <aside class="sidebar">
+      <div class="brand-lockup brand-lockup--dark"><span class="brand-mark">V</span><span>Vormvrij</span></div>
+      <p class="sidebar-label">Workspace</p>
+      <nav class="side-nav" aria-label="Hoofdnavigatie">
+        <button data-route="home" class="nav-link is-active"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M9 20v-6h6v6"/></svg></span>Overzicht</button>
+        <button data-route="smart" class="nav-link"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1-4.1-1.4 4.1-1.4L12 3ZM18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg></span>Slimme inbox <b class="new-pill">AI</b></button>
+        <button data-route="planner" class="nav-link"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18M8 13h3M8 17h6"/></svg></span>Planner</button>
+        <button data-route="notes" class="nav-link"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4zM8 12h8M8 16h6M15 4v5h5"/></svg></span>Notes & onderzoek</button>
+        <button data-route="notifications" class="nav-link"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></span>Meldingen <b id="notificationBadge" class="nav-badge">0</b></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <button data-route="profile" class="sidebar-profile">
+        <span class="avatar avatar--small" data-avatar></span>
+        <span><strong data-user-name>Gebruiker</strong><small>Bekijk profiel</small></span><i>›</i>
+      </button>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div><p class="breadcrumb">Vormvrij / <span id="routeLabel">Overzicht</span></p><h1 id="pageTitle">Goedemorgen</h1></div>
+        <div class="top-actions">
+          <button class="icon-button" data-action="toggle-theme" aria-label="Wissel tussen licht en donker"><svg class="theme-icon" viewBox="0 0 24 24"><path d="M20 15.2A8.5 8.5 0 1 1 8.8 4a7 7 0 0 0 11.2 11.2Z"/></svg></button>
+          <button class="icon-button desktop-only" data-route="notifications" aria-label="Meldingen"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><b id="topBadge" class="floating-badge">0</b></button>
+          <button class="avatar" data-route="profile" data-avatar aria-label="Profiel"></button>
+        </div>
+      </header>
+      <div id="view" class="view" aria-live="polite"></div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Mobiele navigatie">
+      <button data-route="home" class="is-active"><span><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg></span><small>Home</small></button>
+      <button data-route="smart"><span><svg viewBox="0 0 24 24"><path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3Z"/></svg></span><small>Inbox</small></button>
+      <button data-route="notes"><span><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4zM8 12h8M8 16h6"/></svg></span><small>Research</small></button>
+      <button data-route="profile"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-5 3.5-7 8-7s7.2 2 8 7"/></svg></span><small>Profiel</small></button>
+    </nav>
+  </div>
+
+  <div id="modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close icon-button" data-close-modal>×</button><div id="modalContent"></div></div></div>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
